@@ -11,10 +11,11 @@ DB_USER = os.getenv("DB_USER", "etl")
 DB_PASSWORD = os.getenv("DB_PASSWORD", "etlpass")
 
 # Simple rule-based thresholds (easy to explain in interviews)
-TEMP_HIGH = 60.0          # Celsius
-VIBRATION_HIGH = 1.5      # arbitrary units
-PRESSURE_LOW = 95.0       # kPa
-PRESSURE_HIGH = 110.0     # kPa
+TEMP_HIGH = 60.0  # Celsius
+VIBRATION_HIGH = 1.5  # arbitrary units
+PRESSURE_LOW = 95.0  # kPa
+PRESSURE_HIGH = 110.0  # kPa
+
 
 def main() -> None:
     with psycopg2.connect(
@@ -49,7 +50,9 @@ def main() -> None:
                     alert_type = "VIBRATION_HIGH"
                     severity = "high"
                     value = float(vib)
-                elif pres is not None and (pres <= PRESSURE_LOW or pres >= PRESSURE_HIGH):
+                elif pres is not None and (
+                    pres <= PRESSURE_LOW or pres >= PRESSURE_HIGH
+                ):
                     alert_type = "PRESSURE_OUT_OF_RANGE"
                     severity = "medium"
                     value = float(pres)
@@ -75,6 +78,7 @@ def main() -> None:
                 inserted += 1
 
     print(f"Inserted {inserted} alerts at {datetime.now(timezone.utc).isoformat()}")
+
 
 if __name__ == "__main__":
     main()

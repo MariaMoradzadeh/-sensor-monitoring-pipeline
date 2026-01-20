@@ -8,6 +8,7 @@ from random import random
 OUT_DIR = "data/raw"
 os.makedirs(OUT_DIR, exist_ok=True)
 
+
 def gen_series(sensor_id: str, hours: int = 48) -> list[dict]:
     now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
     rows = []
@@ -35,6 +36,7 @@ def gen_series(sensor_id: str, hours: int = 48) -> list[dict]:
         )
     return rows
 
+
 def main() -> str:
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -43,12 +45,15 @@ def main() -> str:
             {"sensor_id": "SENSOR_B", "readings": gen_series("SENSOR_B", 72)},
         ],
     }
-    fname = f"sensor_readings_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.json"
+    fname = (
+        f"sensor_readings_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.json"
+    )
     path = os.path.join(OUT_DIR, fname)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     print(path)
     return path
+
 
 if __name__ == "__main__":
     main()

@@ -12,6 +12,7 @@ DB_NAME = os.getenv("DB_NAME", "etldb")
 DB_USER = os.getenv("DB_USER", "etl")
 DB_PASSWORD = os.getenv("DB_PASSWORD", "etlpass")
 
+
 def load(json_path: str) -> int:
     with open(json_path, "r", encoding="utf-8") as f:
         payload = json.load(f)
@@ -46,6 +47,7 @@ def load(json_path: str) -> int:
 
     return len(rows)
 
+
 def main():
     if len(sys.argv) < 2:
         print("Usage: python src/load_readings.py <path-to-json>")
@@ -53,7 +55,10 @@ def main():
 
     path = sys.argv[1]
     count = load(path)
-    print(f"Loaded {count} rows from {os.path.basename(path)} at {datetime.utcnow().isoformat()}Z")
+    print(
+        f"Loaded {count} rows from {os.path.basename(path)} at {datetime.utcnow().isoformat()}Z"
+    )
+
 
 if __name__ == "__main__":
     main()
