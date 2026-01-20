@@ -1,3 +1,5 @@
+[![CI](https://github.com/MariaMoradzadeh/-sensor-monitoring-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/MariaMoradzadeh/-sensor-monitoring-pipeline/actions/workflows/ci.yml)
+
 # Sensor Monitoring Pipeline (IoT-style) → PostgreSQL Alerts
 
 Mini project for **Automation + Data Engineering**:
